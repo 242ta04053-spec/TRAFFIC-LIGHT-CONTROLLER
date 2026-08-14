@@ -1,0 +1,9 @@
+|     Clock | RED | YELLOW | GREEN | State  |
+| --------: | --: | -----: | ----: | ------ |
+|     Reset |   1 |      0 |     0 | RED    |
+| 1st clock |   0 |      0 |     1 | GREEN  |
+| 2nd clock |   0 |      1 |     0 | YELLOW |
+| 3rd clock |   1 |      0 |     0 | RED    |
+| 4th clock |   0 |      0 |     1 | GREEN  |
+| 5th clock |   0 |      1 |     0 | YELLOW |
+| 6th clock |   1 |      0 |     0 | RED    |

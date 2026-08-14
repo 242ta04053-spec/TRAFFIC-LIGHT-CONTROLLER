@@ -1,0 +1,121 @@
+# Traffic Light Controller
+
+## Overview
+
+This project implements a digital Traffic Light Controller using Verilog HDL.
+
+The controller is designed using a Finite State Machine (FSM) and controls
+three traffic lights:
+
+- Red
+- Yellow
+- Green
+
+The traffic light sequence is:
+
+RED → GREEN → YELLOW → RED
+
+## Features
+
+- Designed using Verilog HDL
+- FSM-based design
+- Synchronous state transitions
+- Asynchronous reset
+- One traffic light active at a time
+- Includes a Verilog testbench
+- Simulation waveform can be viewed using GTKWave or ModelSim
+
+## Project Structure
+
+traffic-light-controller/
+│
+├── README.md
+├── traffic_light_controller.v
+├── traffic_light_controller_tb.v
+└── simulation/
+    └── waveform.png
+
+## Inputs
+
+| Signal | Description |
+|--------|-------------|
+| clk | Clock signal |
+| reset | Reset signal |
+
+## Outputs
+
+| Signal | Description |
+|--------|-------------|
+| red | Red traffic light |
+| yellow | Yellow traffic light |
+| green | Green traffic light |
+
+## State Diagram
+
+RED
+ ↓
+GREEN
+ ↓
+YELLOW
+ ↓
+RED
+
+The sequence repeats continuously.
+
+## Working
+
+When reset is asserted, the controller enters the RED state.
+
+On every rising edge of the clock:
+
+1. RED changes to GREEN.
+2. GREEN changes to YELLOW.
+3. YELLOW changes to RED.
+4. The sequence repeats.
+
+## Simulation
+
+The testbench generates the clock and reset signals and observes the
+traffic light outputs.
+
+Expected sequence:
+
+RED → GREEN → YELLOW → RED → GREEN → YELLOW → ...
+
+## Tools
+
+This project can be simulated using:
+
+- Icarus Verilog
+- GTKWave
+- ModelSim
+- Vivado
+
+## Icarus Verilog Simulation
+
+Compile the design and testbench:
+
+iverilog -o traffic_light_sim traffic_light_controller.v traffic_light_controller_tb.v
+
+Run the simulation:
+
+vvp traffic_light_sim
+
+Generate a waveform file by adding `$dumpfile` and `$dumpvars` to the
+testbench.
+
+## Learning Outcomes
+
+This project demonstrates:
+
+- Verilog HDL
+- Finite State Machines
+- Sequential logic
+- Combinational output logic
+- Clocked state transitions
+- Testbench development
+- Digital circuit simulation
+
+## Author
+
+Traffic Light Controller - Verilog HDL Project
